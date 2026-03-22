@@ -66,7 +66,7 @@ Quello che hai dato a me.
 Volevo un gatto nero
 Ma insomma nero o bianco
 Il gatto me lo tengo
-E non dò niente a te.
+E non do niente a te.
 
 Lallallallallalla
 La-llà.

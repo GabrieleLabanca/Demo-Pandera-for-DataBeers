@@ -1,0 +1,13 @@
+[project]
+name = "2026-03-26-pandera"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "mypy>=1.19.1",
+    "pandas>=3.0.1",
+    "pandera[mypy]==0.29",
+    "pytest>=9.0.2",
+    "tabulate>=0.10.0",
+]
