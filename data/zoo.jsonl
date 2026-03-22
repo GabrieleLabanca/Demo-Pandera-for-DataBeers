@@ -1,0 +1,4 @@
+{ "specie": "gatto", "materiali": ["carne", "ossa"], "colore": "nero" }
+{ "specie": "gatto", "materiali": ["carne", "ossa"], "colore": "bianco" }
+{ "specie": "alligatore", "materiali": ["carne", "ossa"] }
+{ "specie": "coccodrillo", "materiali": ["carne", "ossa"] }
