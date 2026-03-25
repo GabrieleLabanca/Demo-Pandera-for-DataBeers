@@ -22,16 +22,30 @@ class AnimalePerBaratto(pa.DataFrameModel):
         )  # converto in pandera Series per tipi
 
 
-df = pd.read_json(Path(__file__).parent.parent / "data" / "zoo.jsonl", lines=True)
-
-df_valid = AnimalePerBaratto.validate(df)
+df = pd.read_json(Path(__file__).parent.parent / "data" / "zoo.json")
 
 
-@pa.check_io(ricevuto=AnimalePerBaratto.to_schema(), out=AnimalePerBaratto.to_schema())
-def esegui_baratto(ricevuto: pd.DataFrame) -> pd.DataFrame:
 
-    return ricevuto
+
+invalid_idx = []
+try:
+    AnimalePerBaratto.validate(df, lazy=True)
+except pa.errors.SchemaErrors as e:
+    invalid_idx = e.failure_cases["index"].dropna().unique()
+    print(
+        "skipping",
+        df.iloc[invalid_idx].to_dict("records"),
+    )
+
+df_valid = df.drop(index=invalid_idx)
+
+
+
+@pa.check_io(ricevuto=AnimalePerBaratto.to_schema())
+def lista_baratto(ricevuto: pd.DataFrame) -> pd.Series:
+    return ricevuto.groupby('specie').size()
 
 
 if __name__ == "__main__":
-    print(esegui_baratto(ricevuto=df_valid).to_markdown())
+    print("all materials:", list(df_valid['materiali'].explode().str.upper().unique()))
+    print(lista_baratto(ricevuto=df_valid).to_markdown())

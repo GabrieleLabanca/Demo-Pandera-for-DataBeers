@@ -1,5 +1,5 @@
-from typing import List, NotRequired, Optional
-from typing import TypedDict, Annotated
+from typing import List
+from typing import Annotated
 import json
 from pathlib import Path
 
@@ -16,21 +16,23 @@ def check_vero(materiali: list[str]) -> list[str]:
 class AnimalePerBaratto(BaseModel):
     specie: str
     materiali: Annotated[list[str], AfterValidator(check_vero)]
-    colore: str = Field(default='')
+    colore: str = Field(default="")
 
 
 zoo: List[AnimalePerBaratto] = []
 
-with open(Path(__file__).parent.parent / "data" / "zoo.jsonl") as f:
-    for line in f.readlines():
-        obj = json.loads(line)
+with open(Path(__file__).parent.parent / "data" / "zoo.json", "r") as f:
+    for obj in json.load(f):
         try:
             zoo.append(AnimalePerBaratto(**obj))
-        except pydantic_core._pydantic_core.ValidationError as e:
+        except pydantic_core._pydantic_core.ValidationError:
             print("skipping", obj)
 
 
 if __name__ == "__main__":
+    all_materials = set([m.upper() for a in zoo for m in a.materiali])
+    print(all_materials)
+
     zoo_ordered = sorted(zoo, key=lambda a: a.specie)
 
     print(count_title := "count per specie", len(count_title) * "-", sep="\n")

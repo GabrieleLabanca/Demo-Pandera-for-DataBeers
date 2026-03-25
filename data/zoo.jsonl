@@ -1,6 +1,0 @@
-{ "specie": "gatto", "materiali": ["carne", "ossa"], "colore": "nero" }
-{ "specie": "gatto", "materiali": ["carne", "ossa"], "colore": "bianco" }
-{ "specie": "alligatore", "materiali": ["carne", "ossa"] }
-{ "specie": "coccodrillo", "materiali": ["carne", "ossa"] }
-{ "specie": "giraffa", "materiali": ["plastica", "stoffa"] }
-{ "specie": "elefante", "materiali": ["carne", "ossa"] }

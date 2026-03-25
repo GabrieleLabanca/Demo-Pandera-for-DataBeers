@@ -13,32 +13,59 @@ image: https://marp.app/og-image.jpg
 
 ---
 
+Ferma! L'ho fatto io così non dovete farlo voi...
+
+---
+
+![](img/pandera.png)
+
+
+---
+
+# Chi sono? Il mio punto di vista
+
+1. Fisica: traete voi le conclusioni
+
+2. Data Science? Nope!
+
+3. Backend, data engineering
+
+---
+
+# Problemi quotidiani
+
+Dati da fonti diverse
+
+Affidabilità dei dati
+
+
+
+---
+
 # Perché tipizzare?
 
-Pigrizia
+Pigrizia, distrazione
 
-Distrazione
+Fonti dati inaffidabili
 
 Effetto "tavolo disallineato"
 
 ---
 
-Validazione a runtime: sì
+# Pandera
 
+Validare DataFrame con uno schema
+
+
+
+---
+
+Validazione a runtime: sì
 Validazione statica: nope
 
 
----
-
 Quando serve?
 
-- punti critici (in ETL: prima e dopo T)
-- ...
-- idee?
+I/O (in ETL: prima e dopo T)
 
 
----
-
-Bibliografia:
-
-- https://evanhahn.com/the-two-kinds-of-error/
